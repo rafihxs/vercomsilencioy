@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b13" />
+  <title>Lugar Seguro — Para Gaby</title>
+  <style>
+    :root{
+      --bg:#070910;
+      --bg2:#101525;
+      --card:rgba(255,255,255,.07);
+      --line:rgba(255,255,255,.12);
+      --text:#f7f7fb;
+      --muted:#b8bdd0;
+      --accent:#9f8cff;
+      --accent2:#67d7ff;
+      --warm:#ff9fcf;
+      --success:#7ce0b2;
+      --shadow:0 24px 80px rgba(0,0,0,.38);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      min-height:100vh;
+      color:var(--text);
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(159,140,255,.18), transparent 28%),
+        radial-gradient(circle at 85% 25%, rgba(103,215,255,.12), transparent 25%),
+        linear-gradient(160deg,var(--bg),var(--bg2));
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,.45) 1px, transparent 1px);
+      background-size:38px 38px;
+      opacity:.07;
+      z-index:-1;
+    }
+
+    button{font:inherit}
+    .hidden{display:none!important}
+    .screen{
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:24px;
+    }
+
+    .intro{
+      position:fixed;
+      inset:0;
+      z-index:50;
+      background:
+        radial-gradient(circle at center, rgba(159,140,255,.18), transparent 22%),
+        #05060b;
+      transition:opacity .8s ease, visibility .8s ease;
+    }
+    .intro.out{opacity:0;visibility:hidden}
+    .intro-card{
+      width:min(720px,100%);
+      text-align:center;
+      padding:40px 24px;
+    }
+    .orb{
+      width:86px;height:86px;border-radius:50%;
+      margin:0 auto 26px;
+      background:radial-gradient(circle at 35% 35%,#fff,#b9a9ff 24%,#765df1 58%,transparent 72%);
+      box-shadow:0 0 70px rgba(159,140,255,.65);
+      animation:pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse{
+      0%,100%{transform:scale(.96);filter:brightness(.9)}
+      50%{transform:scale(1.06);filter:brightness(1.15)}
+    }
+    h1,h2,h3,p{margin-top:0}
+    .intro h1{font-size:clamp(2rem,7vw,4.5rem);margin-bottom:12px}
+    .intro p{color:var(--muted);font-size:1.05rem;line-height:1.7;max-width:600px;margin:0 auto 28px}
+    .btn{
+      border:1px solid rgba(255,255,255,.15);
+      color:#fff;
+      background:linear-gradient(135deg,rgba(159,140,255,.95),rgba(103,215,255,.78));
+      padding:14px 22px;
+      border-radius:999px;
+      cursor:pointer;
+      box-shadow:0 14px 38px rgba(95,79,213,.28);
+      transition:.25s ease;
+    }
+    .btn:hover{transform:translateY(-2px);box-shadow:0 18px 48px rgba(95,79,213,.4)}
+    .btn.secondary{background:rgba(255,255,255,.06);box-shadow:none}
+
+    main{width:min(1100px,calc(100% - 28px));margin:0 auto;padding:44px 0 100px}
+    .hero{
+      min-height:82vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:44px 0;
+    }
+    .eyebrow{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:8px 13px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      color:#d9dded;
+      background:rgba(255,255,255,.04);
+      font-size:.88rem;
+      margin-bottom:20px;
+    }
+    .hero h2{font-size:clamp(2.5rem,8vw,5.7rem);line-height:.96;margin-bottom:20px}
+    .gradient{
+      background:linear-gradient(90deg,#fff,#cbbfff 40%,#8de5ff 78%,#ffc2df);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .hero p{max-width:680px;color:var(--muted);line-height:1.75;font-size:1.05rem}
+    .scroll-note{margin-top:36px;color:#9097ae;font-size:.9rem}
+
+    section{
+      margin:34px 0;
+      padding:clamp(22px,5vw,42px);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));
+      backdrop-filter:blur(16px);
+      border-radius:28px;
+      box-shadow:var(--shadow);
+    }
+    .section-head{display:flex;justify-content:space-between;gap:18px;align-items:end;margin-bottom:24px;flex-wrap:wrap}
+    .section-head p{color:var(--muted);margin:0;max-width:600px;line-height:1.6}
+    .section-head h2{font-size:clamp(1.7rem,4vw,2.8rem);margin-bottom:8px}
+
+    .moods{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+    .mood{
+      min-height:126px;
+      border:1px solid var(--line);
+      border-radius:20px;
+      background:rgba(255,255,255,.045);
+      color:#fff;
+      cursor:pointer;
+      padding:18px 12px;
+      transition:.25s ease;
+    }
+    .mood:hover,.mood.active{transform:translateY(-4px);border-color:rgba(180,166,255,.65);background:rgba(159,140,255,.14)}
+    .mood b{display:block;font-size:1.7rem;margin-bottom:10px}
+    .mood-result{
+      margin-top:18px;
+      min-height:86px;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      border-radius:18px;
+      background:rgba(0,0,0,.18);
+      color:#e9ebf7;
+      padding:18px;
+      line-height:1.65;
+    }
+
+    .garden{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .flower{
+      aspect-ratio:1;
+      border-radius:24px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      position:relative;
+      overflow:hidden;
+    }
+    .flower::before{
+      content:"";
+      width:18px;height:18px;border-radius:50%;
+      background:#6a718b;
+      box-shadow:
+        0 -24px 0 #656b82,
+        0 24px 0 #656b82,
+        24px 0 0 #656b82,
+        -24px 0 0 #656b82;
+      transition:.45s ease;
+    }
+    .flower.bloom::before{
+      background:#fff5b9;
+      box-shadow:
+        0 -28px 0 #ff9fcf,
+        0 28px 0 #9f8cff,
+        28px 0 0 #67d7ff,
+        -28px 0 0 #7ce0b2;
+      transform:rotate(45deg) scale(1.06);
+    }
+    .flower span{position:absolute;left:10px;right:10px;bottom:12px;font-size:.76rem;color:#c6cada;text-align:center;opacity:0;transform:translateY(8px);transition:.35s}
+    .flower.bloom span{opacity:1;transform:none}
+
+    .game-area{
+      position:relative;
+      height:360px;
+      border-radius:22px;
+      overflow:hidden;
+      border:1px solid var(--line);
+      background:
+        radial-gradient(circle at 50% 120%,rgba(103,215,255,.12),transparent 40%),
+        rgba(0,0,0,.24);
+    }
+    .game-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px;color:var(--muted)}
+    .firefly{
+      position:absolute;
+      width:18px;height:18px;border-radius:50%;
+      border:0;
+      cursor:pointer;
+      background:#fff6b3;
+      box-shadow:0 0 16px #fff6b3,0 0 34px rgba(255,230,120,.75);
+      animation:float 3.8s ease-in-out infinite;
+    }
+    @keyframes float{
+      0%,100%{transform:translate(0,0) scale(.9)}
+      50%{transform:translate(10px,-14px) scale(1.15)}
+    }
+    .game-message{
+      position:absolute;inset:0;
+      display:grid;place-items:center;
+      text-align:center;
+      padding:24px;
+      background:rgba(5,7,12,.82);
+      opacity:0;pointer-events:none;
+      transition:.45s;
+    }
+    .game-message.show{opacity:1;pointer-events:auto}
+    .game-message h3{font-size:2rem;margin-bottom:10px}
+
+    .letters{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .letter{
+      min-height:180px;
+      position:relative;
+      border:1px solid var(--line);
+      border-radius:22px;
+      background:linear-gradient(145deg,rgba(159,140,255,.12),rgba(255,255,255,.04));
+      color:#fff;
+      padding:22px;
+      cursor:pointer;
+      overflow:hidden;
+      text-align:left;
+      transition:.3s ease;
+    }
+    .letter:hover{transform:translateY(-4px)}
+    .letter .closed{transition:.3s}
+    .letter .open{
+      position:absolute;inset:0;padding:22px;
+      display:flex;flex-direction:column;justify-content:center;
+      background:linear-gradient(145deg,#171a2a,#11141f);
+      opacity:0;transform:scale(.96);transition:.35s;pointer-events:none;
+      line-height:1.55;color:#e7e9f4;
+    }
+    .letter.opened .closed{opacity:0}
+    .letter.opened .open{opacity:1;transform:scale(1)}
+
+    .room{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+    .object{
+      border:1px solid var(--line);
+      border-radius:18px;
+      min-height:110px;
+      background:rgba(255,255,255,.04);
+      color:#fff;
+      cursor:pointer;
+      padding:14px;
+      transition:.25s;
+    }
+    .object:hover{background:rgba(103,215,255,.1);transform:translateY(-3px)}
+    .object b{display:block;font-size:1.5rem;margin-bottom:8px}
+    .object-message{
+      margin-top:16px;
+      min-height:80px;
+      border-radius:16px;
+      padding:18px;
+      background:rgba(0,0,0,.18);
+      color:#e4e7f3;
+      line-height:1.6;
+    }
+
+    .secret-star{
+      position:fixed;
+      right:18px;top:18px;
+      width:34px;height:34px;
+      border:0;background:transparent;color:rgba(255,255,255,.16);
+      font-size:22px;cursor:pointer;z-index:20;transition:.25s;
+    }
+    .secret-star:hover{color:#fff;filter:drop-shadow(0 0 12px #fff)}
+    .secret{
+      position:fixed;inset:0;z-index:60;
+      background:radial-gradient(circle at center,#1a2040,#05060c 68%);
+      display:grid;place-items:center;padding:24px;
+      opacity:0;visibility:hidden;transition:.6s;
+    }
+    .secret.show{opacity:1;visibility:visible}
+    .secret-card{max-width:680px;text-align:center}
+    .secret-card h2{font-size:clamp(2rem,7vw,4rem)}
+    .secret-card p{color:#d5d8e7;line-height:1.75}
+    .starfield{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+    .starfield i{
+      position:absolute;width:4px;height:4px;background:#fff;border-radius:50%;
+      box-shadow:0 0 12px #fff;
+      animation:fall 4s linear infinite;
+    }
+    @keyframes fall{from{transform:translateY(-10vh)}to{transform:translateY(110vh)}}
+
+    .final{text-align:center;padding-top:54px;padding-bottom:54px}
+    .heart{
+      width:82px;height:74px;margin:0 auto 28px;position:relative;
+      transform:rotate(-45deg);
+      background:linear-gradient(135deg,var(--warm),var(--accent));
+      animation:beat 1.3s infinite;
+      border-radius:14px 0 14px 14px;
+      box-shadow:0 0 50px rgba(255,159,207,.3);
+    }
+    .heart::before,.heart::after{
+      content:"";position:absolute;width:82px;height:74px;border-radius:50%;
+      background:inherit;
+    }
+    .heart::before{top:-41px;left:0}
+    .heart::after{left:41px;top:0}
+    @keyframes beat{
+      0%,100%{transform:rotate(-45deg) scale(.95)}
+      50%{transform:rotate(-45deg) scale(1.06)}
+    }
+    .final p{max-width:700px;margin:0 auto 22px;color:#d7dbea;line-height:1.8}
+    .hug{
+      margin-top:20px;
+      min-height:44px;
+      color:#fff;
+      font-size:1.1rem;
+      opacity:0;
+      transition:.5s;
+    }
+    .hug.show{opacity:1}
+
+    footer{text-align:center;color:#81889e;padding:20px 0 44px;font-size:.85rem}
+
+    @media(max-width:800px){
+      .moods{grid-template-columns:repeat(2,1fr)}
+      .garden{grid-template-columns:repeat(2,1fr)}
+      .letters{grid-template-columns:1fr}
+      .room{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:520px){
+      main{width:min(100% - 18px,1100px)}
+      section{border-radius:22px;padding:20px}
+      .hero{min-height:76vh}
+      .moods{grid-template-columns:1fr 1fr}
+      .mood{min-height:105px}
+      .room{grid-template-columns:1fr 1fr}
+      .game-area{height:330px}
+    }
+  </style>
+</head>
+<body>
+  <button class="secret-star" id="secretStar" aria-label="Segredo">✦</button>
+
+  <div class="intro screen" id="intro">
+    <div class="intro-card">
+      <div class="orb"></div>
+      <h1>Bem-vinda de volta, Gaby.</h1>
+      <p>Você não precisa estar bem para entrar. Este lugar foi feito para os dias em que o corpo pesa, o humor muda e tudo o que você mais precisa é de um pouco de calma.</p>
+      <button class="btn" id="enterBtn">Entrar no seu lugar seguro</button>
+    </div>
+  </div>
+
+  <div class="secret" id="secret">
+    <div class="starfield" id="starfield"></div>
+    <div class="secret-card">
+      <h2>Você encontrou meu segredo.</h2>
+      <p>Mesmo quando você acha que ninguém percebe, eu vejo o quanto você tenta. Vejo o esforço por trás do silêncio, da irritação, do cansaço e das mudanças. Você continua sendo alguém muito especial em todos esses momentos.</p>
+      <button class="btn secondary" id="closeSecret">Guardar esta mensagem</button>
+    </div>
+  </div>
+
+  <main id="content">
+    <header class="hero">
+      <span class="eyebrow">um pequeno refúgio feito com carinho</span>
+      <h2>Nem todo dia precisa ser <span class="gradient">forte.</span></h2>
+      <p>Alguns dias pedem silêncio. Outros pedem descanso. E existem dias em que tudo muda por dentro sem você saber explicar. Aqui, você não precisa justificar nada.</p>
+      <div class="scroll-note">Desça devagar. Há pequenas surpresas esperando por você.</div>
+    </header>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>Como está seu mundo hoje?</h2>
+          <p>Escolha sem medo. Não existe resposta certa.</p>
+        </div>
+      </div>
+      <div class="moods">
+        <button class="mood" data-msg="Você não precisa vencer o dia inteiro. Às vezes, chegar até aqui já foi uma vitória enorme."><b>😴</b>Exausta</button>
+        <button class="mood" data-msg="Seu humor pode mudar, mas o seu valor não muda junto. Você continua sendo você, mesmo nos dias confusos."><b>🌧️</b>Confusa</button>
+        <button class="mood" data-msg="Ser sensível não é fraqueza. É sentir o mundo com mais intensidade — e isso também merece cuidado."><b>🌙</b>Sensível</button>
+        <button class="mood" data-msg="Que bom que existe um pouco de leveza aí dentro. Guarde esse instante sem culpa."><b>🌤️</b>Melhor</button>
+        <button class="mood" data-msg="Seu sorriso merece espaço. Aproveite esse momento bonito sem medo de ele acabar."><b>✨</b>Feliz</button>
+      </div>
+      <div class="mood-result" id="moodResult">Toque em uma opção para receber uma mensagem.</div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>Jardim das emoções</h2>
+          <p>Toque nas flores. Nem tudo precisa florescer ao mesmo tempo.</p>
+        </div>
+      </div>
+      <div class="garden">
+        <button class="flower"><span>Você merece descanso.</span></button>
+        <button class="flower"><span>Seu jeito não é um problema.</span></button>
+        <button class="flower"><span>Você não precisa esconder o cansaço.</span></button>
+        <button class="flower"><span>Até os dias difíceis passam.</span></button>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>Caçadora de luz</h2>
+          <p>Encontre 10 luzes. Cada uma representa algo que ainda existe em você, mesmo quando o dia fica escuro.</p>
+        </div>
+      </div>
+      <div class="game-top">
+        <span id="score">Luzes encontradas: 0/10</span>
+        <button class="btn secondary" id="restartGame">Recomeçar</button>
+      </div>
+      <div class="game-area" id="gameArea">
+        <div class="game-message" id="gameMessage">
+          <div>
+            <h3>Você acendeu o céu inteiro.</h3>
+            <p>Não porque tudo está fácil, mas porque ainda existe luz em você.</p>
+            <button class="btn secondary" id="closeGameMessage">Continuar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>Cartas para abrir devagar</h2>
+          <p>Cada carta guarda uma verdade que talvez você precise ouvir hoje.</p>
+        </div>
+      </div>
+      <div class="letters">
+        <button class="letter">
+          <div class="closed"><h3>Quando o cansaço chegar</h3><p>Toque para abrir.</p></div>
+          <div class="open">Você não precisa provar força o tempo inteiro. Descansar também é uma forma de continuar.</div>
+        </button>
+        <button class="letter">
+          <div class="closed"><h3>Quando o humor mudar</h3><p>Toque para abrir.</p></div>
+          <div class="open">Eu não vou medir o seu valor pelo jeito que você está em um único dia. Mudanças não apagam tudo de bonito que existe em você.</div>
+        </button>
+        <button class="letter">
+          <div class="closed"><h3>Quando você se afastar</h3><p>Toque para abrir.</p></div>
+          <div class="open">Mesmo no silêncio, eu espero que você se lembre: carinho não precisa de perfeição para continuar existindo.</div>
+        </button>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>Pequeno quarto de descanso</h2>
+          <p>Escolha um objeto. Cada canto guarda uma mensagem.</p>
+        </div>
+      </div>
+      <div class="room">
+        <button class="object" data-room="Sente um pouco. Você não precisa resolver tudo agora."><b>▱</b>Sofá</button>
+        <button class="object" data-room="Respire devagar. Há coisas que podem esperar até amanhã."><b>◯</b>Caneca</button>
+        <button class="object" data-room="Olhe para longe por um instante. O mundo continua grande, e ainda existem dias leves por vir."><b>▢</b>Janela</button>
+        <button class="object" data-room="Sua história não termina em um capítulo difícil."><b>▤</b>Livro</button>
+        <button class="object" data-room="Mesmo uma luz pequena muda completamente um quarto escuro."><b>⌁</b>Luminária</button>
+      </div>
+      <div class="object-message" id="roomMessage">Escolha um objeto para revelar uma mensagem.</div>
+    </section>
+
+    <section class="final">
+      <div class="heart"></div>
+      <h2>Para quando tudo parecer pesado</h2>
+      <p>Gaby, o cansaço não define quem você é. As mudanças de humor não apagam sua beleza, sua importância ou tudo que existe de especial no seu jeito. Você não precisa estar bem todos os dias para continuar merecendo amor, respeito, paciência e cuidado.</p>
+      <p>Nos dias leves, eu quero sorrir com você. Nos difíceis, quero que este pequeno lugar lembre que você não precisa enfrentar tudo sozinha.</p>
+      <button class="btn" id="hugBtn">Receber um abraço</button>
+      <div class="hug" id="hugText">🫂 Um abraço apertado, sem cobranças e sem pressa. Rafihx está aqui.</div>
+    </section>
+
+    <footer>Feito para lembrar você de uma coisa simples: você merece descanso.</footer>
+  </main>
+
+  <script>
+    const intro = document.getElementById('intro');
+    const enterBtn = document.getElementById('enterBtn');
+    const visited = localStorage.getItem('gaby-lugar-seguro');
+
+    if (visited) {
+      intro.querySelector('h1').textContent = 'Que bom ver você de volta, Gaby.';
+      intro.querySelector('p').textContent = 'Espero que hoje esteja um pouco mais leve. Se não estiver, tudo bem. Este lugar continua aqui.';
+    }
+
+    enterBtn.addEventListener('click', () => {
+      localStorage.setItem('gaby-lugar-seguro','sim');
+      intro.classList.add('out');
+    });
+
+    document.querySelectorAll('.mood').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mood').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('moodResult').textContent = btn.dataset.msg;
+      });
+    });
+
+    document.querySelectorAll('.flower').forEach((flower, i) => {
+      flower.addEventListener('click', () => {
+        flower.classList.toggle('bloom');
+      });
+    });
+
+    document.querySelectorAll('.letter').forEach(letter => {
+      letter.addEventListener('click', () => letter.classList.toggle('opened'));
+    });
+
+    document.querySelectorAll('.object').forEach(obj => {
+      obj.addEventListener('click', () => {
+        document.getElementById('roomMessage').textContent = obj.dataset.room;
+      });
+    });
+
+    document.getElementById('hugBtn').addEventListener('click', () => {
+      document.getElementById('hugText').classList.add('show');
+    });
+
+    const gameArea = document.getElementById('gameArea');
+    const scoreText = document.getElementById('score');
+    const gameMessage = document.getElementById('gameMessage');
+    let score = 0;
+
+    function spawnFirefly() {
+      const f = document.createElement('button');
+      f.className = 'firefly';
+      f.setAttribute('aria-label','Luz');
+      const maxX = Math.max(20, gameArea.clientWidth - 40);
+      const maxY = Math.max(20, gameArea.clientHeight - 40);
+      f.style.left = Math.random() * maxX + 'px';
+      f.style.top = Math.random() * maxY + 'px';
+      f.style.animationDelay = (Math.random()*2) + 's';
+      f.addEventListener('click', () => {
+        if (score >= 10) return;
+        score++;
+        scoreText.textContent = `Luzes encontradas: ${score}/10`;
+        f.remove();
+        if(score < 10) setTimeout(spawnFirefly, 180);
+        else gameMessage.classList.add('show');
+      });
+      gameArea.appendChild(f);
+    }
+
+    function restartGame() {
+      score = 0;
+      scoreText.textContent = 'Luzes encontradas: 0/10';
+      gameArea.querySelectorAll('.firefly').forEach(x => x.remove());
+      gameMessage.classList.remove('show');
+      for(let i=0;i<5;i++) spawnFirefly();
+    }
+
+    document.getElementById('restartGame').addEventListener('click', restartGame);
+    document.getElementById('closeGameMessage').addEventListener('click', () => gameMessage.classList.remove('show'));
+    restartGame();
+
+    const secret = document.getElementById('secret');
+    const starfield = document.getElementById('starfield');
+
+    for(let i=0;i<45;i++){
+      const s=document.createElement('i');
+      s.style.left=Math.random()*100+'%';
+      s.style.top=(-10-Math.random()*90)+'vh';
+      s.style.animationDelay=(Math.random()*4)+'s';
+      s.style.animationDuration=(3+Math.random()*4)+'s';
+      starfield.appendChild(s);
+    }
+
+    document.getElementById('secretStar').addEventListener('click',()=>secret.classList.add('show'));
+    document.getElementById('closeSecret').addEventListener('click',()=>secret.classList.remove('show'));
+  </script>
+</body>
+</html>
